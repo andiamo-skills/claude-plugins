@@ -9,8 +9,8 @@ Long chats get slow, and the early parts get summarized or forgotten. A handoff 
 
 Reply in the user's language.
 
-## Important: this skill needs a rule in the user's instructions
-Skills are only read when they are loaded, so on its own this skill can't notice that a chat is getting long. The automatic reminder works only if the user has pasted the rule from the README ("Setup") into their account-level instructions (claude.ai: Settings → Instructions / personal preferences; Claude Code: CLAUDE.md). Without it, the skill runs only when the user asks ("handoff").
+## Important: this skill works best with a rule in the user's instructions
+A skill is only read when it is loaded, so on its own this skill can't notice that a chat is getting long. The automatic reminder works only if the user has added the rule from the README to the custom instructions of their account (in Claude Code, to the global memory file). Without it, the skill runs only when the user asks ("handoff").
 
 If the user asks why the reminder never shows up, or seems surprised that it doesn't, tell them in one line to add that rule, and give it to them ready to paste:
 
@@ -34,7 +34,8 @@ Don't interrupt work halfway: suggest it at the end of the current step. If the 
    - **Keep everything that is still useful as context**: the current state those tasks produced (not "set up X" but "X: does this"), decisions still valid, methods that work. If a finished task left a useful result (a number, a reason, an outcome), move it in one line to the right section before removing the task.
    - **Tasks with a date that has already passed**: don't keep them as "if not done yet (was due on…)". Before writing the file, ask the user in one short question, all together, whether they did them: done ones are removed (keeping any useful result), the others stay with an updated date. If they don't answer, put them under "Open / to check" in a single line.
    - **Growing logs** (purchase history, price checks, change logs and the like): keep only the **last 2 weeks** in detail and summarize the rest in one line (e.g. "Oct–early Nov: ~25 purchases, mostly at -75/-90%, including…"). Notes that are still useful (targets, items to watch, rules) stay whole. If two sections log the same things, merge them.
-   - **Maximum length ~250 lines**: if the file is longer, shorten the context sections first (Methods that work, Rules and decisions) by merging similar lines and dropping details that are no longer needed to restart. Never drop decisions that are still valid. If it is still too long, tell the user in one line.
+   - **Name with an old date or a non-standard name** (for example `thesis-handoff-4-november.md`): rename it `handoff-[topic].md` and tell the user in one line.
+   - **Length: about 250 lines.** A little over is fine (for example 280 lines is not a problem and needs no comment). Only if the file goes well past that (over roughly 300 lines), shorten the context sections first (Methods that work, Rules and decisions) by merging similar lines and dropping details that are no longer needed to restart. Never drop decisions that are still valid. If it is still too long, tell the user in one line.
    - **One file per topic**: if a topic has more than one context file (e.g. a handoff and a separate detailed guide), merge them into one .md without losing anything, and from then on update and send only that one.
    - When in doubt whether something is still needed, keep it.
 2. **If none exists**, create it as `handoff-[topic].md` (e.g. `handoff-thesis.md`).
@@ -45,12 +46,12 @@ Don't interrupt work halfway: suggest it at the end of the current step. If the 
    - **Rules and decisions**: everything the user decided, with the date when useful. Only the user's decisions, not suggestions they didn't accept.
    - **To do**: list with deadlines, most urgent first.
    - **Open / to check**.
-   - **Methods that work**: commands, paths, steps already tested.
-   - **Sensitive data**: if the chat contains passwords, keys, codes or personal data, don't copy them by default. Ask the user once whether to include them; if yes, put them together in this section at the end of the file so they are easy to remove before sharing.
+   - **Methods that work**: steps, paths and procedures already tested.
+   - **Sensitive data**: if the chat contains private codes, secrets or personal data, don't copy them by default. Ask the user once whether to include them; if yes, put them together in this section at the end of the file so they are easy to remove before sharing.
    - **How to restart**: one line to paste into the new chat.
 4. Write the file and send it as an attachment (one file only).
 5. Close with these steps, and nothing else:
-   1. Download the file from the card above.
+   1. Save the file from the card above.
    2. If this topic has a Project: open it, remove the old handoff from the project files and upload the new one.
    3. Open a new chat (inside the Project, if there is one).
    4. Attach the file (if it isn't already in the Project) and paste the "How to restart" line.
