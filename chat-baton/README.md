@@ -14,6 +14,7 @@ Why these signals: Claude can't count messages, so a rule like "tell me when the
 ## What it does
 - Suggests switching chats when the start of the conversation is summarized or no longer visible, when a long chat holds many large results, or when a topic has closed. It doesn't suggest it after a single long task in a fresh chat.
 - Writes or updates a file named handoff-[topic].md with: context, current status, decisions, to-do list with deadlines, open questions, methods that work, and a line to restart.
+- Records where you left off (last requests, unfinished tasks, next step), so the new chat can resume on its own, even in the middle of a task.
 - Gives an old or oddly named handoff file the standard name and says so in one line.
 - Keeps the file short: removes finished tasks (keeping their useful results), asks about overdue tasks, summarizes logs older than two weeks, and aims for about 250 lines. A little over is fine; it only shortens the context sections when the file passes roughly 300 lines.
 - One file per topic: merges separate context files into one.
