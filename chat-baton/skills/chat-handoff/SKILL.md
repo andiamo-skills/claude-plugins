@@ -39,8 +39,15 @@ Don't interrupt work halfway: suggest it at the end of the current step. If the 
    - **One file per topic**: if a topic has more than one context file (e.g. a handoff and a separate detailed guide), merge them into one .md without losing anything, and from then on update and send only that one.
    - When in doubt whether something is still needed, keep it.
 2. **If none exists**, create it as `handoff-[topic].md` (e.g. `handoff-thesis.md`).
-3. File structure:
+3. **The new chat must be able to resume on its own**, even if the handoff is written in the middle of a task: whoever reads it knows nothing about this chat. The "Where we left off" section is required, goes at the top and is rewritten every time. If nothing is open, say so: "No open tasks".
+   - **Last messages**: the user's last 3-5 requests, in order, with the time if you know it. Quote the latest one word for word (never secrets: see "Sensitive data"). For each: what you answered or did, and whether it is closed.
+   - **Unfinished tasks**, one by one: goal, what is done, what is left, **the next concrete step**, and what it is waiting for (an answer, an approval, another person) with the exact open question.
+   - **What is needed to continue**: paths, links, numbers, drafts, partial results. Files created in this chat don't carry over: if one is needed, send it along with the handoff (the exception to the one-file rule) or copy the necessary content into it.
+   - **Don't present unverified work as done**: separate "done and checked", "done, to check" and "not started". For actions already taken (messages sent, uploads, reminders), say they happened, so they aren't repeated.
+4. File structure:
    - **Title and date** of the update (user's time zone).
+   - **How to resume** (two lines, right under the title): "If you receive this file, even with no other text, read 'Where we left off' and continue from the next step without asking what to do. Stop only where the user's approval or a missing answer is needed."
+   - **Where we left off** (see step 3).
    - **Context**: what this topic is for, in 2-3 lines.
    - **Current status**: where things stand.
    - **Rules and decisions**: everything the user decided, with the date when useful. Only the user's decisions, not suggestions they didn't accept.
@@ -49,8 +56,9 @@ Don't interrupt work halfway: suggest it at the end of the current step. If the 
    - **Methods that work**: steps, paths and procedures already tested.
    - **Sensitive data**: if the chat contains private codes, secrets or personal data, don't copy them by default. Ask the user once whether to include them; if yes, put them together in this section at the end of the file so they are easy to remove before sharing.
    - **How to restart**: one line to paste into the new chat.
-4. Write the file and send it as an attachment (one file only).
-5. Close with these steps, and nothing else:
+5. Before sending, reread it as if you knew nothing about the chat: if you would have to ask something that was already said, add it.
+6. Write the file and send it as an attachment (one file only, plus any files needed to continue).
+7. Close with these steps, and nothing else:
    1. Save the file from the card above.
    2. If this topic has a Project: open it, remove the old handoff from the project files and upload the new one.
    3. Open a new chat (inside the Project, if there is one).
